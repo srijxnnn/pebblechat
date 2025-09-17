@@ -1,35 +1,39 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { useState } from 'react';
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+    const [coords, setCoords] = useState({});
+    
+    const getLocation = () => {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition((pos) => {
+                setCoords({
+                    lat: pos.coords.latitude,
+                    long: pos.coords.longitude
+                }) 
+            }, () => {
+                    alert("You have disabled location access.")
+                });
+        } else {
+            alert("Geolocation API is not available.")
+        }
+   }
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    return (
+        <div id="header">
+            <div id="title">
+                <h1>pebblechat</h1>
+            </div>
+            <div id="get-location-btn">
+                <button onClick={getLocation}>Get location</button>
+            </div>
+            <div id="location">
+                <div>Your location</div>
+                <div>Latitude: {coords.lat}</div>
+                <div>Longitude: {coords.long}</div> 
+            </div>
+        </div>
+    );
 }
 
 export default App
